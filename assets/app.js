@@ -18,9 +18,6 @@
   };
 
   const elements = {
-    chapterCount: document.querySelector("#chapter-count"),
-    lineCount: document.querySelector("#line-count"),
-    updatedAt: document.querySelector("#updated-at"),
     chapterPicker: document.querySelector("#chapter-picker"),
     chapterButton: document.querySelector("#chapter-menu-button"),
     chapterValue: document.querySelector("#chapter-menu-value"),
@@ -743,12 +740,6 @@
 
       elements.search.value = state.query;
       document.querySelector(`input[name="search-scope"][value="${state.scope}"]`).checked = true;
-      elements.chapterCount.textContent = number.format(state.index.chapters.length);
-      elements.lineCount.textContent = number.format(state.index.translatedLines);
-      const updated = new Date(`${state.index.updated}T00:00:00Z`);
-      elements.updatedAt.textContent = Number.isNaN(updated.getTime())
-        ? state.index.updated
-        : new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(updated);
       updateReadingMode();
       populateChapterMenu();
       bindEvents();

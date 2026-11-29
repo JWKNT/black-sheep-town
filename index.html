@@ -20,7 +20,7 @@
     <link rel="icon" href="https://jehlp.net/site-theme/v2/favicons/black-sheep-town.png" type="image/png">
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20260930-header-home"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
-    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/reader.css?v=20261009-reading-folio">
+    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/reader.css?v=20261129-plain-readers">
   </head>
   <body data-site-tone="blue">
     <a class="skip-link" href="#script-lines">Skip to script</a>
@@ -41,22 +41,7 @@
       <section class="intro" aria-labelledby="page-title">
         <div>
           <h1 id="page-title">Script reader</h1>
-          <p>Machine-assisted fan translation · draft</p>
         </div>
-        <dl class="quick-stats" aria-label="Translation coverage">
-          <div>
-            <dt>Chapters</dt>
-            <dd id="chapter-count">—</dd>
-          </div>
-          <div>
-            <dt>Lines</dt>
-            <dd id="line-count">—</dd>
-          </div>
-          <div>
-            <dt>Updated</dt>
-            <dd id="updated-at">—</dd>
-          </div>
-        </dl>
       </section>
 
       <nav class="view-switcher" aria-label="Reading mode">
@@ -66,7 +51,7 @@
 
       <section class="reader-controls" id="reader-controls" aria-label="Reader controls">
         <div class="chapter-control">
-          <span class="control-label" id="chapter-label">Chapter</span>
+          <span class="control-label sr-only" id="chapter-label">Chapter</span>
           <button id="previous-chapter" type="button" aria-label="Previous chapter">←</button>
           <div class="chapter-picker" id="chapter-picker">
             <button class="chapter-picker-button" id="chapter-menu-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="chapter-menu" aria-labelledby="chapter-label chapter-menu-value">
@@ -86,13 +71,13 @@
         </div>
 
         <fieldset class="scope-control">
-          <legend>Search scope</legend>
+          <legend class="sr-only">Search scope</legend>
           <label><input type="radio" name="search-scope" value="chapter" checked> Chapter</label>
           <label><input type="radio" name="search-scope" value="all"> All</label>
         </fieldset>
 
         <label class="search-control" for="script-search">
-          <span>Text, speaker, or line ID</span>
+          <span class="sr-only">Text, speaker, or line ID</span>
           <input id="script-search" type="search" autocomplete="off" placeholder="Search this chapter" spellcheck="false">
         </label>
 
@@ -124,10 +109,6 @@
       <a class="back-to-controls" href="#reader-controls">Controls ↑</a>
     </main>
 
-    <footer>
-      <p>Unofficial, noncommercial fan translation. Please support the creators and own a legal Japanese copy of <cite>Black Sheep Town</cite>.</p>
-    </footer>
-
     <template id="line-template">
       <article class="script-line">
         <a class="line-number"></a>
@@ -144,6 +125,6 @@
       </article>
     </template>
 
-    <script src="assets/app.js?v=20261002-navigation"></script>
+    <script src="assets/app.js?v=20261129-plain-readers"></script>
   </body>
 </html>
