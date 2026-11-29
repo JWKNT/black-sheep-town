@@ -14,13 +14,11 @@ button { color: inherit; font: inherit; }
 [hidden] { display: none !important; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.quiz-shell,
-.quiz-footer { width: min(820px, calc(100% - 36px)); margin-inline: auto; }
+.quiz-shell { width: min(820px, calc(100% - 36px)); margin-inline: auto; }
 
 .quiz-shell { padding: 38px 0 64px; }
 .quiz-card { background: var(--quiz-panel); }
 .quiz-intro { padding: clamp(24px, 4vw, 32px) 0; }
-.kicker { margin: 0 0 12px; color: var(--site-accent, var(--quiz-muted)); font: 500 .75rem/1.4 var(--ui, var(--serif)); letter-spacing: .06em; text-transform: uppercase; }
 .quiz-intro h1 { max-width: 620px; margin: 0; font-size: clamp(24px, 4vw, 29px); font-weight: 700; line-height: 1.2; letter-spacing: -.2px; }
 .quiz-intro cite { font-style: normal; }
 .quiz-intro .primary-button { margin-top: 22px; }
@@ -66,7 +64,6 @@ button { color: inherit; font: inherit; }
 .trait-score { color: var(--quiz-muted); text-align: right; }
 .runner-up { margin: 22px 0 0; color: var(--quiz-muted); font-style: italic; }
 .result-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
-.quiz-footer { padding: 18px 0 30px; border-top: 1px solid var(--line, #ddd); color: var(--quiz-muted); font: .75rem/1.5 var(--ui, var(--serif)); }
 
 @media (max-width: 640px) {
   .quiz-shell { padding-top: 24px; }
