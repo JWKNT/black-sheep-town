@@ -20,7 +20,8 @@
     <link rel="icon" href="https://jehlp.net/site-theme/v2/favicons/black-sheep-town.png" type="image/png">
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20260930-header-home"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
-    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/reader.css?v=20261129-plain-readers">
+    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/reader.css?v=4d8e5c7">
+    <link rel="stylesheet" href="assets/glossary.css?v=20261225-entries">
   </head>
   <body data-site-tone="blue">
     <a class="skip-link" href="#glossary-list">Skip to glossary</a>
@@ -69,7 +70,10 @@
         </label>
       </section>
 
-      <section class="glossary-list" id="glossary-list" aria-live="polite"></section>
+      <div class="glossary-body">
+        <nav class="entry-index" id="entry-index" aria-label="Unlocked glossary entries" hidden></nav>
+        <section class="glossary-list" id="glossary-list" aria-live="polite"></section>
+      </div>
 
       <div class="empty-state" id="glossary-empty" hidden>
         <h2>No matching entries</h2>
@@ -107,6 +111,6 @@
       </article>
     </template>
 
-    <script src="assets/glossary.js?v=20261002-navigation"></script>
+    <script src="assets/glossary.js?v=20261225-entries"></script>
   </body>
 </html>

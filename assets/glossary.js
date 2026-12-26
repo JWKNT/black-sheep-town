@@ -21,6 +21,7 @@
     search: document.querySelector("#glossary-search"),
     count: document.querySelector("#glossary-count"),
     list: document.querySelector("#glossary-list"),
+    index: document.querySelector("#entry-index"),
     empty: document.querySelector("#glossary-empty"),
     template: document.querySelector("#glossary-entry-template"),
   };
@@ -100,6 +101,55 @@
     return article;
   }
 
+  function entryLink(entry) {
+    const link = document.createElement("a");
+    link.href = `#tip-${encodeURIComponent(entry.id)}`;
+    link.textContent = entry.enTitle;
+    if (entry.record.jpTitle !== entry.enTitle) {
+      const source = document.createElement("span");
+      source.lang = "ja";
+      source.textContent = entry.record.jpTitle;
+      link.append(source);
+    }
+    return link;
+  }
+
+  // The list and index have the same order, including after a progress change.
+  let currentLink;
+  let pending = false;
+  function trackEntry() {
+    if (pending || elements.index.hidden) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      const index = elements.index;
+      if (!index.clientHeight) return;
+      const entries = elements.list.children;
+      const edge = index.getBoundingClientRect().top + 20;
+      let low = 0, high = entries.length;
+      while (low < high) {
+        const mid = Math.floor((low + high) / 2);
+        if (entries[mid].getBoundingClientRect().top <= edge) low = mid + 1;
+        else high = mid;
+      }
+      // Short final definitions cannot all reach the top of the viewport.
+      const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const target = atEnd && fragmentTarget();
+      const last = target && target.getBoundingClientRect().top >= edge - 24
+        ? [...entries].indexOf(target) : entries.length - 1;
+      const item = index.children[atEnd ? Math.max(0, last) : Math.max(0, low - 1)];
+      if (!item || item === currentLink) return;
+      currentLink?.removeAttribute("aria-current");
+      currentLink = item;
+      item.setAttribute("aria-current", "location");
+      if (index.contains(document.activeElement)) return;
+      const { offsetTop: top, offsetHeight: height } = item;
+      if (top < index.scrollTop || top + height > index.scrollTop + index.clientHeight) {
+        index.scrollTop = top - index.clientHeight / 3;
+      }
+    });
+  }
+
   function fragmentTarget() {
     if (!window.location.hash) return null;
     try {
@@ -110,8 +160,9 @@
     }
   }
 
-  function updateUrl() {
+  function updateUrl(reset = false) {
     const url = new URL(window.location.href);
+    if (reset) url.hash = "";
     url.searchParams.set("chapter", state.chapter);
     if (state.query) url.searchParams.set("q", state.query);
     else url.searchParams.delete("q");
@@ -120,18 +171,28 @@
     history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   }
 
-  function render() {
+  function render({ reset = false } = {}) {
     const unlocked = unlockedEntries();
     const visible = unlocked.filter(matches);
     const fragment = document.createDocumentFragment();
-    for (const entry of visible) fragment.append(makeEntry(entry));
+    const links = document.createDocumentFragment();
+    for (const entry of visible) {
+      fragment.append(makeEntry(entry));
+      links.append(entryLink(entry));
+    }
+    elements.index.replaceChildren(links);
+    elements.index.hidden = visible.length < 2;
+    currentLink = null;
+    trackEntry();
     elements.list.replaceChildren(fragment);
     elements.list.hidden = visible.length === 0;
     elements.empty.hidden = visible.length !== 0;
     elements.count.textContent = `${number.format(visible.length)} of ${number.format(unlocked.length)} unlocked entries`;
     updateChapterPicker();
-    updateUrl();
-    if (window.location.hash) {
+    updateUrl(reset);
+    if (reset && elements.list.parentElement.getBoundingClientRect().top < 0) {
+      elements.list.parentElement.scrollIntoView({ behavior: "instant" });
+    } else if (window.location.hash) {
       requestAnimationFrame(() => fragmentTarget()?.scrollIntoView());
     }
   }
@@ -142,7 +203,7 @@
 
   function updateChapterPicker() {
     const chapter = state.index.chapters.find((candidate) => candidate.slug === state.chapter);
-    elements.chapterValue.textContent = `Chapter ${chapter.title}`;
+    elements.chapterValue.textContent = chapter.title;
     chapterOptions().forEach((option) => {
       option.setAttribute("aria-selected", String(option.dataset.slug === state.chapter));
     });
@@ -182,7 +243,7 @@
       option.setAttribute("role", "option");
       option.setAttribute("aria-selected", String(chapter.slug === state.chapter));
       option.dataset.slug = chapter.slug;
-      option.textContent = `Chapter ${chapter.title}`;
+      option.textContent = chapter.title;
       group.append(option);
     }
     return group;
@@ -225,6 +286,9 @@
   }
 
   function bindEvents() {
+    window.addEventListener("scroll", trackEntry, { passive: true });
+    window.addEventListener("resize", trackEntry);
+    window.addEventListener("hashchange", trackEntry);
     elements.chapterButton.addEventListener("click", () => {
       if (elements.chapterMenu.hidden) openChapterMenu();
       else closeChapterMenu();
@@ -240,7 +304,7 @@
       if (!option) return;
       state.chapter = option.dataset.slug;
       closeChapterMenu({ restoreFocus: true });
-      render();
+      render({ reset: true });
     });
     elements.chapterOptions.addEventListener("keydown", (event) => {
       const options = chapterOptions();
@@ -271,7 +335,7 @@
     elements.search.addEventListener("input", () => {
       clearTimeout(debounce);
       state.query = elements.search.value;
-      debounce = setTimeout(render, 120);
+      debounce = setTimeout(() => render({ reset: true }), 120);
     });
   }
 

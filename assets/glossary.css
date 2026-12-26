@@ -1,0 +1,61 @@
+/* The bilingual index uses the free margin next to the two definitions. */
+.glossary-shell { width: var(--site-frame-width, min(74rem, calc(100% - 5rem))); container: glossary / inline-size; }
+.glossary-body, .glossary-list { min-width: 0; }
+.entry-index { display: none; }
+.glossary-controls .chapter-picker-button > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.glossary-controls .chapter-menu { max-width: 100cqw; }
+
+@container glossary (min-width: 58rem) {
+  .glossary-controls {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    grid-template-columns: minmax(18rem, 1fr) 2fr;
+    align-items: center;
+    gap: 1.5rem;
+    background: var(--paper);
+  }
+  .glossary-chapter-control { grid-template-columns: auto minmax(0, 1fr); gap: .75rem; align-items: center; }
+  .glossary-body:has(.entry-index:not([hidden])) {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .glossary-body, .glossary-entry { scroll-margin-top: 4.75rem; }
+  .entry-index {
+    position: sticky;
+    top: 4.75rem;
+    align-self: start;
+    max-height: calc(100svh - 6rem);
+    display: block;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    font: .875rem/1.35 var(--ui, var(--serif));
+  }
+  .entry-index a {
+    display: block;
+    padding: .5rem .65rem;
+    border-top: 1px solid var(--line);
+    border-left: 2px solid transparent;
+    color: var(--ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .entry-index a:hover { color: var(--blue); }
+  .entry-index a[aria-current] {
+    color: var(--blue-dark);
+    background: var(--surface-blue);
+    border-left-color: var(--blue);
+  }
+  .entry-index span { display: block; margin-top: .12rem; font-size: .8rem; color: var(--muted); }
+}
+@media print {
+  .entry-index, .glossary-controls { display: none; }
+  .glossary-body:has(.entry-index:not([hidden])) { display: block; }
+}
