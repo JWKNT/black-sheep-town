@@ -125,7 +125,23 @@
 
   function shortened(value, limit = 220) {
     const text = cleanText(value).replace(/\s+/g, " ").trim();
-    return text.length > limit ? `${text.slice(0, limit).trimEnd()}…` : text;
+    if (text.length <= limit) return text;
+    const boundary = text.lastIndexOf(" ", limit);
+    return `${text.slice(0, boundary > 0 ? boundary : limit)}…`;
+  }
+
+  function placeDefinition(link, popover) {
+    const column = link.closest(".language-column");
+    if (!column || popover.offsetParent !== column) return;
+    // Use the bounds of the whole term so a wrapped line remains visible.
+    const box = column.getBoundingClientRect();
+    const term = link.getBoundingClientRect();
+    const left = term.left + (term.width - popover.offsetWidth) / 2;
+    const top = term.top - popover.offsetHeight - 6;
+    const below = term.bottom + 6;
+    const fitsBelow = below + popover.offsetHeight <= window.innerHeight;
+    popover.style.setProperty("--definition-x", `${Math.max(0, Math.min(left - box.left, box.width - popover.offsetWidth))}px`);
+    popover.style.setProperty("--definition-y", `${(top < 6 && fitsBelow ? below : top) - box.top}px`);
   }
 
   function makeGlossaryTerm(tipsId, visibleText, meta, terms) {
@@ -169,7 +185,11 @@
       close.blur();
       link.blur();
     });
-    link.addEventListener("focus", () => term.classList.remove("is-dismissed"));
+    link.addEventListener("focus", () => {
+      term.classList.remove("is-dismissed");
+      placeDefinition(link, popover);
+    });
+    link.addEventListener("pointerenter", () => placeDefinition(link, popover));
     popover.append(close, title, description);
     term.append(link, popover);
     return term;
@@ -676,6 +696,12 @@
   }
 
   function bindEvents() {
+    // Reposition a preview kept open by keyboard focus while the columns resize.
+    new ResizeObserver(() => {
+      for (const term of elements.scriptLines.querySelectorAll(".glossary-term:is(:hover, :focus-within)")) {
+        placeDefinition(term.querySelector(".glossary-term-link"), term.querySelector(".glossary-popover"));
+      }
+    }).observe(elements.scriptLines);
     window.addEventListener("hashchange", () => {
       elements.scriptLines.querySelector(".linked-line")?.classList.remove("linked-line");
       fragmentTarget();

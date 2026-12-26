@@ -83,3 +83,31 @@
   background-color: var(--surface-blue);
   box-shadow: -3px 0 var(--blue);
 }
+
+/* Keep each definition inside its source column on a wide spread. */
+@container reader (min-width: 44rem) {
+  .script-line .language-column { position: relative; }
+  .script-line .glossary-term { position: static; }
+  .script-line .glossary-popover {
+    inset: var(--definition-y, 100%) auto auto clamp(0px, var(--definition-x, 0px), 100% - 28rem);
+    transform: none;
+    width: min(28rem, 100%);
+    padding: .8rem 1rem .9rem;
+    border-color: var(--line);
+    border-top: 2px solid var(--blue);
+    box-shadow: 0 5px 18px var(--shadow-soft);
+    line-height: 1.5;
+  }
+  .script-line .glossary-popover strong {
+    padding-bottom: .3rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: .18rem;
+    font: 700 1.125rem/1.25 var(--display);
+  }
+  .script-line .glossary-popover-description { display: block; }
+  .script-line .glossary-term:is(:hover,:focus-within) .glossary-term-link {
+    background: var(--surface-blue);
+    color: var(--blue-dark);
+    text-decoration: underline;
+  }
+}
