@@ -31,7 +31,7 @@ test("reader HTML exposes the required controls and regions", async () => {
   assert.match(html, /lang="en"/);
   assert.match(html, /assets\/app\.js\?v=/);
   assert.match(html, /src="https:\/\/jehlp\.net\/site-theme\/v2\/theme\.js\?v=20260930-header-home"/);
-  assert.match(html, /href="https:\/\/jehlp\.net\/site-theme\/v2\/reader\.css\?v=20261129-plain-readers"/);
+  assert.match(html, /href="https:\/\/jehlp\.net\/site-theme\/v2\/reader\.css\?v=20261225-reader"/);
   assert.match(html, /data-theme-toggle[^>]*>◐<\/button>/);
   assert.match(html, /id="result-status"[^>]*hidden/);
 });
@@ -568,8 +568,8 @@ test("script rows use the shared ruled layout", async () => {
   assert.match(css, /\.chapter-end-navigation \{[^}]*display: flex/s);
   assert.match(css, /\.english-reader-mode \.language-column\.japanese \{ display: none; \}/);
   assert.match(css, /\.english-reader-mode \.language-label \{ display: none; \}/);
-  assert.match(css, /\.english-reader-mode \.script-lines \{[^}]*width: min\(780px,[^}]*padding: 32px/s);
-  assert.match(css, /\.english-reader-mode \.line-text \{[^}]*font-size: 18px[^}]*text-wrap: pretty/s);
+  assert.match(css, /\.english-reader-mode \.script-lines \{[^}]*width: min\(780px,[^}]*padding: (?:1\.5rem|32px)/s);
+  assert.match(css, /\.english-reader-mode \.line-text \{[^}]*font-size: (?:1\.125rem|18px)[^}]*text-wrap: pretty/s);
   assert.match(css, /\.english-reader-mode \.reader-mobile-portraits \{[^}]*display: flex[^}]*min-height: 158px/s);
   assert.match(css, /\.reader-mobile-portrait img \{[^}]*object-fit: contain[^}]*object-position: center bottom/s);
   assert.match(app, /function makeMobilePortraitStrip\(portraits\)/);
@@ -588,7 +588,7 @@ test("mastheads identify the project without duplicate or current-page links", a
     const html = await readFile(new URL(page, root), "utf8");
     const header = html.match(/<header class="site-header[^>]*>[\s\S]*?<\/header>/)?.[0];
     assert.ok(header, page);
-    assert.match(header, /<span class="site-title">[^<]+<\/span>/);
+    assert.match(header, page === "index.html" ? /<h1 class="site-title">[^<]+<\/h1>/ : /<span class="site-title">[^<]+<\/span>/);
     assert.doesNotMatch(header, /<a[^>]*class="site-title"/);
     assert.doesNotMatch(header, /aria-current="page"/);
     assert.match(header, /class="site-home"/);

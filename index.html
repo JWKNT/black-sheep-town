@@ -20,14 +20,18 @@
     <link rel="icon" href="https://jehlp.net/site-theme/v2/favicons/black-sheep-town.png" type="image/png">
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20260930-header-home"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
-    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/reader.css?v=20261129-plain-readers">
+    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/reader.css?v=20261225-reader">
   </head>
   <body data-site-tone="blue">
     <a class="skip-link" href="#script-lines">Skip to script</a>
 
     <header class="site-header site-header--identity">
-      <div class="site-brand"><img class="site-mark" src="https://jehlp.net/site-theme/v2/marks/black-sheep-town.png" width="32" height="32" alt=""><span class="site-title">Black Sheep Town</span></div>
-      <nav aria-label="Site links">
+      <div class="site-brand"><img class="site-mark" src="https://jehlp.net/site-theme/v2/marks/black-sheep-town.png" width="32" height="32" alt=""><h1 class="site-title">Black Sheep Town</h1></div>
+      <nav aria-label="Reader">
+        <span role="group" class="view-switcher" aria-label="Reading mode">
+          <button id="parallel-mode" type="button" aria-pressed="true">JP / EN</button>
+          <button id="english-mode" type="button" aria-pressed="false">English reader</button>
+        </span>
         <a href="glossary.html" id="glossary-link">Glossary</a>
         <a href="tools.html">Tools</a>
         <span class="site-utility-pair">
@@ -38,23 +42,12 @@
     </header>
 
     <main class="reader-shell">
-      <section class="intro" aria-labelledby="page-title">
-        <div>
-          <h1 id="page-title">Script reader</h1>
-        </div>
-      </section>
-
-      <nav class="view-switcher" aria-label="Reading mode">
-        <button id="parallel-mode" type="button" aria-pressed="true">JP / EN</button>
-        <button id="english-mode" type="button" aria-pressed="false">English reader</button>
-      </nav>
-
       <section class="reader-controls" id="reader-controls" aria-label="Reader controls">
         <div class="chapter-control">
-          <span class="control-label sr-only" id="chapter-label">Chapter</span>
+          <span class="control-label sr-only" id="chapter-label">Choose a chapter</span>
           <button id="previous-chapter" type="button" aria-label="Previous chapter">←</button>
           <div class="chapter-picker" id="chapter-picker">
-            <button class="chapter-picker-button" id="chapter-menu-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="chapter-menu" aria-labelledby="chapter-label chapter-menu-value">
+            <button class="chapter-picker-button" id="chapter-menu-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="chapter-menu" aria-labelledby="chapter-label chapter-menu-value chapter-title">
               <span id="chapter-menu-value">Loading…</span>
               <span class="chapter-picker-caret" aria-hidden="true">⌄</span>
             </button>
@@ -125,6 +118,6 @@
       </article>
     </template>
 
-    <script src="assets/app.js?v=20261129-plain-readers"></script>
+    <script src="assets/app.js?v=20261225-reader"></script>
   </body>
 </html>

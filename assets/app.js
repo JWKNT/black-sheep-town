@@ -262,7 +262,8 @@
     const previous = chapters[position - 1];
     const next = chapters[position + 1];
     const incomplete = meta.translatedLines < meta.totalLines ? " · in progress" : "";
-    elements.chapterValue.textContent = `${meta.title} · ${number.format(meta.translatedLines)} lines${incomplete}`;
+    const order = state.order === "vn" ? "VN order" : "Chapter groups";
+    elements.chapterValue.textContent = `${order} · ${position + 1} of ${chapters.length}${incomplete}`;
     elements.chapterMenu.querySelectorAll(".chapter-menu-option").forEach((option) => {
       option.setAttribute("aria-selected", String(option.dataset.slug === state.chapter));
     });
@@ -278,9 +279,9 @@
     );
     elements.endNextChapter.disabled = !next;
     elements.endNextChapter.textContent = next
-      ? `Next: Chapter ${next.title} →`
+      ? `Next: ${next.title} →`
       : "End of available translation";
-    elements.endOrderLabel.textContent = state.order === "vn" ? "VN order" : "Chapter groups";
+    elements.endOrderLabel.textContent = order;
     elements.vnOrder.setAttribute("aria-pressed", String(state.order === "vn"));
     elements.groupOrder.setAttribute("aria-pressed", String(state.order === "group"));
   }
