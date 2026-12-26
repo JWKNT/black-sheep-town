@@ -21,6 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20260930-header-home"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/reader.css?v=20261129-plain-readers">
+    <link rel="stylesheet" href="assets/tools.css?v=20261225-downloads">
   </head>
   <body data-site-tone="blue">
     <a class="skip-link" href="#downloads">Skip to downloads</a>
@@ -38,32 +39,30 @@
     </header>
 
     <main class="tools-shell">
-      <section class="tools-intro">
+      <header class="tools-intro">
         <h1>Patches &amp; tools</h1>
-      </section>
+      </header>
 
       <section class="tool-list" id="downloads" aria-label="Downloads">
         <article class="tool-card">
           <header class="tool-card-heading">
-            <div>
-              <p class="tool-version">v1.0.16 · 25.9 MB + 47.2 MB</p>
-              <h2>English / Japanese patch</h2>
-            </div>
+            <h2>English / Japanese patch</h2>
+            <a href="https://github.com/JWKNT/black-sheep-town/releases/tag/bst-english-patcher-v1.0.16">Release notes <span class="tool-version">v1.0.16</span></a>
           </header>
-          <p>This tool converts a verified Japanese installation into the current translated build. The build includes the final script, glossary, menus, images, and verified character portraits. It supports text hooks and immediate EN/JP switching throughout the game. Version 1.0.16 standardizes Belukha and Alexander Yakovlevich Chernykh. It retains every earlier script and runtime fix.</p>
-          <ol class="tool-steps">
-            <li>Download and extract both archives into the same location, whether this is a fresh install or an update.</li>
-            <li>Run <code>Install BST English Patch.command</code> on macOS or the <code>.bat</code> launcher on Windows.</li>
-            <li>Drag the game folder into the prompt. Launch <code>Bst.exe</code> when it finishes.</li>
-          </ol>
           <div class="tool-actions">
-            <a class="primary-action" href="https://github.com/JWKNT/black-sheep-town/releases/download/bst-english-patcher-v1.0.16/BLACK-SHEEP-TOWN-English-Patcher-v1.0.16-Core.zip">Download Core</a>
-            <a href="https://github.com/JWKNT/black-sheep-town/releases/download/bst-english-patcher-v1.0.16/BLACK-SHEEP-TOWN-English-Patcher-v1.0.16-Full-Payload.zip">Download full payload</a>
-            <a href="https://github.com/JWKNT/black-sheep-town/releases/tag/bst-english-patcher-v1.0.16">Release notes</a>
+            <a class="primary-action" href="https://github.com/JWKNT/black-sheep-town/releases/download/bst-english-patcher-v1.0.16/BLACK-SHEEP-TOWN-English-Patcher-v1.0.16-Core.zip" aria-label="Download Core 25.9 MB"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg> Core <span>25.9 MB</span></a>
+            <a class="primary-action" href="https://github.com/JWKNT/black-sheep-town/releases/download/bst-english-patcher-v1.0.16/BLACK-SHEEP-TOWN-English-Patcher-v1.0.16-Full-Payload.zip" aria-label="Download Full payload 47.2 MB"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg> Full payload <span>47.2 MB</span></a>
           </div>
+          <p>Switch between English and Japanese in Settings. Both languages use the same saves. The patch includes the English script, glossary, menus, images, verified portraits and text hook.</p>
+          <ol class="tool-steps">
+            <li>For a new installation or an update, download both archives. Extract them into the same folder.</li>
+            <li>On macOS, run <code>Install BST English Patch.command</code>. On Windows, run <code>Install BST English Patch.bat</code>.</li>
+            <li>At the prompt, drag the game folder into the terminal and press Return. When installation finishes, start <code>Bst.exe</code>.</li>
+          </ol>
           <details class="tool-details">
             <summary>Verification and rollback</summary>
-            <p>The installer checks the Japanese source and every rebuilt file before changing the game. Run it with <code>--restore</code> to return to the original Japanese executable and data layout.</p>
+            <p>The installer checks the Japanese source and each rebuilt file before it changes the game. Run it with <code>--restore</code> to restore the original Japanese executable and data layout.</p>
+            <p>Version 1.0.16 standardizes the names Belukha and Alexander Yakovlevich Chernykh. It retains all earlier script and runtime fixes.</p>
             <p class="tool-hash"><span>Core SHA-256</span> <code>ff03aa4e0f338f350974c465a086c7fa38d8bc9a7b37287f020bb22b7ca16965</code></p>
             <p class="tool-hash"><span>Payload SHA-256</span> <code>0be24fd11bae571c94852a54dca2f086cea653027e643d9cf7393dfcb62bdbe6</code></p>
           </details>
@@ -71,32 +70,29 @@
 
         <article class="tool-card">
           <header class="tool-card-heading">
-            <div>
-              <p class="tool-version">v1.0.3 · 11.9 KB</p>
-              <h2>BST text hooker</h2>
-            </div>
+            <h2>BST text hooker</h2>
+            <a href="https://github.com/JWKNT/black-sheep-town/releases/tag/bst-text-hooker-v1.0.3">Release notes <span class="tool-version">v1.0.3</span></a>
           </header>
-          <p>This tool captures dialogue, narration, and choices that ordinary text hookers miss. Version 1.0.3 reads the exact UTAGE command that each click advances. It automatically detects the patcher's new <code>BSTGame.exe</code> runtime on Windows.</p>
-          <ol class="tool-steps">
-            <li>The complete patch above already includes the game-side hook. For an untouched Japanese build, run <code>install_game_hook.py</code> once while the game is closed.</li>
-            <li>Start the game, then run <code>Run BST Text Hooker.command</code> or <code>Run BST Text Hooker.bat</code>.</li>
-            <li>Advance normally; captured lines appear in the terminal and clipboard.</li>
-          </ol>
           <div class="tool-actions">
-            <a class="primary-action" href="https://github.com/JWKNT/black-sheep-town/releases/download/bst-text-hooker-v1.0.3/BST-Text-Hooker-v1.0.3.zip">Download text hooker</a>
-            <a href="https://github.com/JWKNT/black-sheep-town/releases/tag/bst-text-hooker-v1.0.3">Release notes</a>
+            <a class="primary-action" href="https://github.com/JWKNT/black-sheep-town/releases/download/bst-text-hooker-v1.0.3/BST-Text-Hooker-v1.0.3.zip" aria-label="Download Text hooker 12.1 kB"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg> Text hooker <span>12.1 kB</span></a>
           </div>
+          <p>Capture dialogue, narration and choices as you read. The hooker reads the UTAGE command for each click. On Windows, it detects the patched <code>BSTGame.exe</code> automatically.</p>
+          <ol class="tool-steps">
+            <li>The patch includes the game hook. For an unmodified Japanese installation, close the game and run <code>install_game_hook.py</code> once.</li>
+            <li>Start the game. On macOS, run <code>Run BST Text Hooker.command</code>. On Windows, run <code>Run BST Text Hooker.bat</code>.</li>
+            <li>Advance the story. Each line appears in the terminal and on the clipboard.</li>
+          </ol>
           <details class="tool-details">
             <summary>Compatibility and options</summary>
-            <p>The hooker does not need BepInEx. The hooker supports readable output, JSONL history, raw UTAGE markup, clipboard-free mode, and an explicit Player.log path.</p>
+            <p>The hooker does not need BepInEx. It supports plain text, JSONL history and raw UTAGE markup. You can disable clipboard output or specify a path to <code>Player.log</code>.</p>
             <p class="tool-hash"><span>SHA-256</span> <code>a5432fac05dd3b5076cb6c1f73ac35b361d2be24ff9612d1dbaad36c83200ecf</code></p>
           </details>
         </article>
       </section>
 
       <aside class="tools-note">
-        <h2>Before installing</h2>
-        <p>Keep your original download or a separate backup. English and Japanese modes share saves. Do not mix modified game files with another translation or mod.</p>
+        <h2>Before you install the patch</h2>
+        <p>You need the Japanese Windows release, Python 3.9 or later and about 1.7 GB of free space. Keep your original download or a separate backup. Do not combine this patch with another translation or mod.</p>
       </aside>
     </main>
   </body>
