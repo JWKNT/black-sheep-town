@@ -566,7 +566,7 @@
     if (token === state.searchToken && scrollTo) document.querySelector(scrollTo).scrollIntoView();
   }
 
-  function makeChapterMenuGroup(label, chapters, id) {
+  function makeChapterMenuGroup(label, chapters, id, start) {
     const group = document.createElement("section");
     group.className = "chapter-menu-group";
     group.setAttribute("role", "group");
@@ -574,9 +574,13 @@
     heading.className = "chapter-menu-heading";
     heading.id = id;
     heading.textContent = label;
+    const column = document.createElement("span");
+    column.textContent = "Lines";
+    column.setAttribute("aria-hidden", "true");
+    heading.append(column);
     group.setAttribute("aria-labelledby", id);
     group.append(heading);
-    for (const chapter of chapters) {
+    for (const [index, chapter] of chapters.entries()) {
       const option = document.createElement("button");
       const incomplete = chapter.translatedLines < chapter.totalLines ? " · in progress" : "";
       option.className = "chapter-menu-option";
@@ -584,7 +588,21 @@
       option.setAttribute("role", "option");
       option.setAttribute("aria-selected", String(chapter.slug === state.chapter));
       option.dataset.slug = chapter.slug;
-      option.textContent = `${chapter.title} · ${number.format(chapter.translatedLines)} lines${incomplete}`;
+      const count = number.format(chapter.translatedLines);
+      const title = document.createElement("span");
+      title.textContent = chapter.title + incomplete;
+      const lines = document.createElement("span");
+      lines.className = "chapter-lines";
+      lines.textContent = count;
+      const position = start === undefined ? "" : `${start + index + 1}. `;
+      if (position) {
+        const ordinal = document.createElement("span");
+        ordinal.className = "chapter-position";
+        ordinal.textContent = position;
+        option.append(ordinal);
+      }
+      option.append(title, lines);
+      option.setAttribute("aria-label", `${position}${chapter.title} · ${count} lines${incomplete}`);
       group.append(option);
     }
     return group;
@@ -601,6 +619,7 @@
           `VN order · ${start + 1}–${end}`,
           chapters.slice(start, end),
           `chapter-vn-${start + 1}`,
+          start,
         ));
       }
       elements.chapterMenuOptions.replaceChildren(fragment);

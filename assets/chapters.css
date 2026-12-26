@@ -1,0 +1,42 @@
+/* The numbered order and the grouped order share a line-count column. */
+.chapter-menu {
+  width: min(100cqi, 70rem);
+  max-height: min(75dvh, 48rem);
+  container: chapters / inline-size;
+}
+.chapter-menu-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; }
+.chapter-menu-heading span { font-size: .8125rem; }
+.reader-controls .chapter-menu-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .55rem;
+  padding-block: .35rem;
+  scroll-margin-top: 3.75rem;
+}
+.reader-controls .chapter-menu-option:has(.chapter-position) { grid-template-columns: 1.5rem minmax(0, 1fr) auto; }
+.chapter-position, .chapter-lines {
+  color: var(--muted);
+  font: var(--text-meta, .75rem)/1.5 var(--mono);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.chapter-menu-option[aria-selected="true"] span { color: var(--blue-dark); }
+.chapter-menu-option[aria-selected="true"] span:not(.chapter-position, .chapter-lines) { font-weight: 700; }
+
+@container chapters (max-width: 51rem) {
+  .chapter-menu-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chapter-menu-options .chapter-menu-group:nth-child(n) { border-right: 0; border-bottom: 1px solid var(--line); }
+  .chapter-menu-options .chapter-menu-group:nth-child(odd) { border-right: 1px solid var(--line); }
+}
+@container chapters (max-width: 34rem) {
+  .chapter-menu-options { grid-template-columns: minmax(0, 1fr); }
+  .chapter-menu-options .chapter-menu-group:nth-child(n) { border-right: 0; }
+  .reader-controls .chapter-menu-option { scroll-margin-top: 6rem; }
+}
+
+/* At phone widths some of the short, preformatted dialogue overruns its
+   column when Firefox stretches the spaces to justify it. */
+@container reader (max-width: 38rem) {
+  .script-line .line-text { text-align: start; }
+}
