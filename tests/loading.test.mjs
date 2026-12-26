@@ -56,7 +56,7 @@ function renderHarness() {
     queryTerms: () => state.query ? [state.query] : [], matches: () => true,
     loadChapter: id => { const r = deferred(); requests.set(id, r); return r.promise; },
     makeLineArticle: line => line, makeBackgroundFigure: () => null,
-    updateChapterControls() {}, updateUrl() {}, schedulePortraitUpdate() {}, fragmentTarget: () => null,
+    setChapterHeading() {}, updateChapterControls() {}, updateUrl() {}, schedulePortraitUpdate() {}, fragmentTarget: () => null,
     window: { location: { hash: '' } }, console: { error() {} },
     renderGroups: groups => { const lines = groups.flatMap(group => group.lines); elements.scriptLines.replaceChildren(...lines); elements.emptyState.hidden = lines.length > 0; },
   };
@@ -84,4 +84,20 @@ test('a successful empty search restores its normal message after a load failure
   assert.equal(h.elements.emptyState.hidden, false);
   assert.equal(h.parts.h2.textContent, 'No matching lines');
   assert.equal(h.parts.p.textContent, 'Try a broader search or another chapter.');
+});
+
+test('search links open a clean copy of the passage in the selected reading mode and order', () => {
+  const link = {};
+  const line = { id: 'line-A1-0035', dataset: { chapter: 'A1' }, querySelector: () => link };
+  const state = { mode: 'english', order: 'group' };
+  const elements = { scriptLines: { querySelectorAll: () => [line] } };
+  const context = { state, elements, URLSearchParams };
+  vm.createContext(context);
+  vm.runInContext(extract('updateSearchLinks'), context);
+  context.updateSearchLinks();
+  assert.equal(link.href, '?chapter=A1&mode=en&order=group#line-A1-0035');
+  state.mode = 'parallel';
+  state.order = 'vn';
+  context.updateSearchLinks();
+  assert.equal(link.href, '?chapter=A1#line-A1-0035');
 });

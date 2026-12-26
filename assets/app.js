@@ -223,7 +223,10 @@
   function fragmentTarget() {
     if (!window.location.hash) return null;
     try {
-      return document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      // A line fetched after navigation may never acquire the native :target style.
+      if (target?.classList?.contains("script-line")) target.classList.add("linked-line");
+      return target;
     } catch {
       // A malformed percent escape is an unknown address, not a loading failure.
       return null;
@@ -252,7 +255,18 @@
     document.body.classList.toggle("english-reader-mode", state.mode === "english");
     elements.parallelMode.setAttribute("aria-pressed", String(state.mode === "parallel"));
     elements.englishMode.setAttribute("aria-pressed", String(state.mode === "english"));
+    updateSearchLinks();
     schedulePortraitUpdate();
+  }
+
+  // A search link leaves the results but keeps the reader mode and chapter order.
+  function updateSearchLinks() {
+    for (const line of elements.scriptLines.querySelectorAll(".search-hit")) {
+      const params = new URLSearchParams({ chapter: line.dataset.chapter });
+      if (state.mode === "english") params.set("mode", "en");
+      if (state.order === "group") params.set("order", "group");
+      line.querySelector(".line-number").href = `?${params}#${line.id}`;
+    }
   }
 
   function updateChapterControls() {
@@ -305,7 +319,12 @@
     }
   }
 
-  function setChapterHeading(meta) {
+  function setChapterHeading(meta, allScope) {
+    if (allScope) {
+      elements.chapterTitle.textContent = "All chapters";
+      elements.chapterProgress.textContent = "";
+      return;
+    }
     const complete = meta.translatedLines === meta.totalLines;
     elements.chapterTitle.textContent = meta.title;
     elements.chapterProgress.textContent = complete
@@ -313,7 +332,7 @@
       : `${number.format(meta.translatedLines)} of ${number.format(meta.totalLines)} lines translated`;
   }
 
-  function makeLineArticle(line, meta, terms, includeChapter) {
+  function makeLineArticle(line, meta, terms) {
     const article = elements.lineTemplate.content.firstElementChild.cloneNode(true);
     const anchorId = `line-${line.id.replace(":", "-")}`;
     article.id = anchorId;
@@ -321,7 +340,8 @@
 
     const lineNumber = article.querySelector(".line-number");
     lineNumber.href = `?chapter=${encodeURIComponent(meta.slug)}#${anchorId}`;
-    lineNumber.textContent = includeChapter ? `${meta.title} · ${line.i}` : String(line.i);
+    lineNumber.textContent = String(line.i);
+    article.classList.toggle("search-hit", terms.length > 0);
     lineNumber.setAttribute("aria-label", `Link to ${line.id}`);
 
     const jp = article.querySelector(".japanese");
@@ -459,13 +479,15 @@
     portraitFrame = requestAnimationFrame(layoutPortraitStage);
   }
 
-  function makeChapterDivider(meta, count) {
+  function makeChapterDivider(meta, count, shown) {
     const divider = document.createElement("div");
     divider.className = "chapter-divider";
     const title = document.createElement("h3");
-    title.textContent = `Chapter ${meta.title}`;
+    title.textContent = meta.title;
     const detail = document.createElement("span");
-    detail.textContent = `${number.format(count)} ${count === 1 ? "match" : "matches"}`;
+    detail.textContent = shown < count
+      ? `${number.format(shown)} of ${number.format(count)} matches`
+      : `${number.format(count)} ${count === 1 ? "match" : "matches"}`;
     divider.append(title, detail);
     return divider;
   }
@@ -482,13 +504,13 @@
       const remaining = allScope ? MAX_ALL_RESULTS - shown : group.lines.length;
       const visibleLines = group.lines.slice(0, remaining);
       let previousPortraits = [];
-      if (allScope) fragment.append(makeChapterDivider(group.meta, group.lines.length));
+      if (allScope) fragment.append(makeChapterDivider(group.meta, group.lines.length, visibleLines.length));
       for (const line of visibleLines) {
         if (line.bg) fragment.append(makeBackgroundFigure(line.bg, line.id));
         const currentPortraits = Array.isArray(line.p) ? line.p : [];
         const enteringPortraits = changedPortraits(currentPortraits, previousPortraits);
         if (enteringPortraits.length) fragment.append(makeMobilePortraitStrip(enteringPortraits));
-        fragment.append(makeLineArticle(line, group.meta, terms, allScope));
+        fragment.append(makeLineArticle(line, group.meta, terms));
         for (const portrait of enteringPortraits) {
           portraitFragment.append(makePortraitCard(portrait, `line-${line.id.replace(":", "-")}`));
         }
@@ -498,6 +520,7 @@
     }
 
     elements.scriptLines.replaceChildren(fragment);
+    if (terms.length) updateSearchLinks();
     elements.portraitStage.replaceChildren(portraitFragment);
     elements.emptyState.hidden = total !== 0;
     elements.scriptLines.hidden = total === 0;
@@ -511,6 +534,7 @@
     const token = ++state.searchToken;
     const terms = queryTerms();
     const allScope = state.scope === "all" && terms.length > 0;
+    setChapterHeading(chapterMeta(state.chapter), allScope);
     elements.resultStatus.hidden = terms.length === 0;
     elements.resultStatus.textContent = allScope ? "Searching all chapters…" : "Loading script…";
     elements.clearSearch.hidden = !state.query;
@@ -557,9 +581,7 @@
 
   async function changeChapter(slug, { scrollTo = "#reader-controls" } = {}) {
     state.chapter = slug;
-    const meta = chapterMeta(slug);
     updateChapterControls();
-    setChapterHeading(meta);
     const pending = render();
     const token = state.searchToken;
     await pending;
@@ -640,6 +662,7 @@
 
   function setChapterOrder(order) {
     state.order = order;
+    updateSearchLinks();
     populateChapterMenu();
     updateChapterControls();
     updateUrl();
@@ -653,6 +676,10 @@
   }
 
   function bindEvents() {
+    window.addEventListener("hashchange", () => {
+      elements.scriptLines.querySelector(".linked-line")?.classList.remove("linked-line");
+      fragmentTarget();
+    });
     elements.chapterButton.addEventListener("click", () => {
       if (elements.chapterMenu.hidden) openChapterMenu();
       else closeChapterMenu();
